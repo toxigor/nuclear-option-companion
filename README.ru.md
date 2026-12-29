@@ -2,7 +2,7 @@
 
 ![Flight lead · Nuclear Option Companion](docs/media/banner.png)
 
-[English](README.md) · **Русский**　|　[Открыть демо](https://toxigor.github.io/nuclear-option-companion/demo/) · [Руководство пилота](https://toxigor.github.io/nuclear-option-companion/guide/?lang=ru) · [Версии](https://github.com/toxigor/nuclear-option-companion/releases) · [Сообщить о проблеме](https://github.com/toxigor/nuclear-option-companion/issues/new/choose)
+[English](README.md) · **Русский**　|　[Открыть демо](https://toxigor.github.io/nuclear-option-companion/demo/) · [Руководство пилота](https://toxigor.github.io/nuclear-option-companion/guide/?lang=ru) · [Thunderstore](https://thunderstore.io/c/nuclear-option/p/ToxIgor/NuclearOptionCompanion/) · [Версии](https://github.com/toxigor/nuclear-option-companion/releases) · [Сообщить о проблеме](https://github.com/toxigor/nuclear-option-companion/issues/new/choose)
 
 Оставь тактическую карту открытой на весь полёт. Вынеси приборы, вооружение, защиту и схему повреждений на второй монитор или планшет в домашней сети. Панель работает в браузере, а мод устанавливается только на игровой ПК.
 
@@ -30,10 +30,15 @@
 
 ## Установка на игровой ПК
 
-1. Нужна легальная копия Nuclear Option. В **Thunderstore Mod Manager** выбери игру и свой профиль. Сначала установи **BepInExPack 5.4.2305**. При локальном импорте менеджер не устанавливает зависимости автоматически.
-2. В [GitHub Releases](https://github.com/toxigor/nuclear-option-companion/releases) скачай прикреплённый к выпуску ZIP с названием **NuclearOptionCompanion**. Архивы *Source code* содержат только исходники.
-3. Открой **Settings → Import local mod**, выбери ZIP без распаковки и проверь, что включена только одна копия Companion. Запусти игру через **Modded**.
-4. На этом же ПК открой [http://127.0.0.1:8788/](http://127.0.0.1:8788/). В меню увидишь **WAITING**, в кабине — **LIVE**. При холодном старте приборы могут оставаться в **STANDBY** до запуска двигателя.
+Нужна легальная копия Nuclear Option. Закрой игру и выбери профиль Nuclear Option в **Thunderstore Mod Manager**. Если раньше импортировал ZIP вручную, отключи старую копию перед установкой.
+
+**Через каталог.** На [странице мода в Thunderstore](https://thunderstore.io/c/nuclear-option/p/ToxIgor/NuclearOptionCompanion/) нажми **Install with App** или найди **NuclearOptionCompanion** от **ToxIgor** в менеджере. Подтверди установку **BepInExPack**, если менеджер предложит.
+
+**Из ZIP.** Установи **BepInExPack 5.4.2305**. Скачай `NuclearOptionCompanion-*.zip` из [GitHub Releases](https://github.com/toxigor/nuclear-option-companion/releases) и выбери его без распаковки в **Settings → Import local mod**. Архивы *Source code* содержат только исходники. При локальном импорте зависимости и обновления устанавливаются вручную.
+
+**Запуск.** Оставь включённой одну копию Companion. Запусти игру через **Modded**. На игровом ПК открой [http://127.0.0.1:8788/](http://127.0.0.1:8788/). Если в этом профиле уже менял порт или включал LAN, настройки могли сохраниться. Актуальный адрес указан в строке **Companion ready** в `BepInEx/LogOutput.log`.
+
+В меню увидишь **WAITING**, в кабине — **LIVE**. При холодном старте приборы могут оставаться в **STANDBY** до запуска двигателя.
 
 Перетащи вкладку на второй монитор и нажми **F11** или кнопку полного экрана. В **Display** доступны масштаб и цвет. **Metric / Aviation** переключает единицы измерения. Прочерк означает, что показание недоступно. В [руководстве пилота](https://toxigor.github.io/nuclear-option-companion/guide/?lang=ru) разобраны приборы и предупреждения.
 

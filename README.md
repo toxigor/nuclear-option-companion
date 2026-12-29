@@ -2,7 +2,7 @@
 
 ![Flight lead · Nuclear Option Companion](docs/media/banner.png)
 
-**English** · [Русский](README.ru.md)　|　[Try the demo](https://toxigor.github.io/nuclear-option-companion/demo/) · [Pilot guide](https://toxigor.github.io/nuclear-option-companion/guide/) · [Releases](https://github.com/toxigor/nuclear-option-companion/releases) · [Report an issue](https://github.com/toxigor/nuclear-option-companion/issues/new/choose)
+**English** · [Русский](README.ru.md)　|　[Try the demo](https://toxigor.github.io/nuclear-option-companion/demo/) · [Pilot guide](https://toxigor.github.io/nuclear-option-companion/guide/) · [Thunderstore](https://thunderstore.io/c/nuclear-option/p/ToxIgor/NuclearOptionCompanion/) · [Releases](https://github.com/toxigor/nuclear-option-companion/releases) · [Report an issue](https://github.com/toxigor/nuclear-option-companion/issues/new/choose)
 
 Keep the mission map open while you fly. Put your instruments, weapons, countermeasures and damage display on a second monitor, or use a tablet on your home network. The panel runs in a browser. Only the gaming PC needs the mod.
 
@@ -30,10 +30,15 @@ An independent, entirely fan-made mod by **ToxIgor** for [Nuclear Option](https:
 
 ## Install on the gaming PC
 
-1. Use a legally acquired copy of Nuclear Option. In **Thunderstore Mod Manager** select Nuclear Option and the profile you play with. Install **BepInExPack 5.4.2305** first. Local imports do not install dependencies for you.
-2. From [GitHub Releases](https://github.com/toxigor/nuclear-option-companion/releases), download the **NuclearOptionCompanion** ZIP attached to the release. GitHub’s *Source code* archives contain the project files only.
-3. Open **Settings → Import local mod** and select the ZIP without extracting it. Enable a single copy of Companion and start the game with **Modded**.
-4. Open [http://127.0.0.1:8788/](http://127.0.0.1:8788/) on that PC. **WAITING** in the menu is normal. Enter an aircraft to see **LIVE**. A cold cockpit can stay on **STANDBY** until engine start.
+Use a legally acquired copy of Nuclear Option. Close the game and select your Nuclear Option profile in **Thunderstore Mod Manager**. If you previously imported the ZIP, disable the old copy before installing from the catalog.
+
+**From the catalog.** Select **Install with App** on the [Thunderstore page](https://thunderstore.io/c/nuclear-option/p/ToxIgor/NuclearOptionCompanion/) or find **NuclearOptionCompanion** by **ToxIgor** in the manager. Accept the **BepInExPack** dependency if prompted.
+
+**From a ZIP.** Install **BepInExPack 5.4.2305** first. Download the `NuclearOptionCompanion-*.zip` asset from [GitHub Releases](https://github.com/toxigor/nuclear-option-companion/releases) and select it in **Settings → Import local mod** without extracting it. The *Source code* archives contain only source files. Local imports require manual dependency installation and updates.
+
+**Start flying.** Enable a single copy of Companion, launch the game with **Modded** and open [http://127.0.0.1:8788/](http://127.0.0.1:8788/) on the gaming PC. Your profile may retain a custom port or LAN settings from an earlier install. Find the current address next to **Companion ready** in `BepInEx/LogOutput.log`.
+
+**WAITING** in the menu is normal. Enter an aircraft to see **LIVE**. A cold cockpit can stay on **STANDBY** until engine start.
 
 Move the tab to the other screen and press **F11** or the fullscreen button. **Display** controls colour and scale. **Metric / Aviation** switches units. A dash means a measurement is unavailable. See the [illustrated guide](https://toxigor.github.io/nuclear-option-companion/guide/) for each instrument and warning.
 
