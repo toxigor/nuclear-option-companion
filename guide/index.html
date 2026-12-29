@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pilot’s guide · Nuclear Option Companion</title>
+<meta name="description" content="Explore the six displays in Nuclear Option Companion, read alerts and try the instruments with simulated flight data.">
+<link rel="icon" href="../media/favicon.svg" type="image/svg+xml">
+<script>if (new URLSearchParams(location.search).get('lang') === 'ru') document.documentElement.lang = 'ru'</script>
+<link rel="stylesheet" href="guide.css">
+<script src="guide.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#start"><span lang="en">Skip to guide</span><span lang="ru">К руководству</span></a>
+<header>
+  <div class="top wrap">
+    <a class="brand" href="#top"><img alt="" src="../media/favicon.svg"><span><span class="long">Nuclear Option </span>Companion</span></a>
+    <div class="languages">
+      <a href="?lang=en" aria-label="English" hreflang="en" aria-current="true">EN</a>
+      <a href="?lang=ru" aria-label="Русский" hreflang="ru">RU</a>
+    </div>
+    <a class="cta" href="../demo/index.html"><span lang="en">Open demo</span><span lang="ru">Открыть демо</span> <span class="arrow" aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main>
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <div class="kicker">Nuclear Option Companion</div>
+      <h1 lang="en">Pilot’s guide</h1><h1 lang="ru">Руководство пилота</h1>
+      <p class="lead"><span lang="en">Find a display by its number, or select it on the panel. Each example uses simulated flight data you can explore in the demo.</span><span lang="ru">Выбери прибор по номеру или нажми на него прямо на схеме. Все примеры можно посмотреть в демо на учебных данных.</span></p>
+      <nav class="jump">
+        <a href="#aircraft"><em>01</em><span lang="en">Aircraft</span><span lang="ru">Системы борта</span></a>
+        <a href="#attitude"><em>02</em><span lang="en">Attitude</span><span lang="ru">Авиагоризонт</span></a>
+        <a href="#map"><em>03</em><span lang="en">Tactical map</span><span lang="ru">Карта</span></a>
+        <a href="#armament"><em>04</em><span lang="en">Armament</span><span lang="ru">Вооружение</span></a>
+        <a href="#defense"><em>05</em><span lang="en">Defense</span><span lang="ru">Защита</span></a>
+        <a href="#damage"><em>06</em><span lang="en">Airframe</span><span lang="ru">Повреждения</span></a>
+      </nav>
+      <div class="quick">
+        <a href="#start"><span lang="en">Getting started</span><span lang="ru">Начало работы</span></a>
+        <a href="#alerts"><span lang="en">Warnings</span><span lang="ru">Предупреждения</span></a>
+        <a href="#demo"><span lang="en">Demo scenarios</span><span lang="ru">Сценарии демо</span></a>
+      </div>
+    </div>
+    <figure class="schematic">
+      <div class="plate">
+        <img src="../media/normal.png" width="1414" height="2300" alt="Nuclear Option Companion · DEMO">
+        <a href="#aircraft" aria-label="01 Aircraft" style="left:0.99%;top:59.61%;width:48.51%;height:19.96%"></a>
+        <a href="#attitude" aria-label="02 Attitude" style="left:0.99%;top:80.17%;width:48.51%;height:19.22%"></a>
+        <a href="#map" aria-label="03 Tactical map" style="left:0.99%;top:7.26%;width:98.02%;height:51.70%"></a>
+        <a href="#armament" aria-label="04 Armament" style="left:50.50%;top:59.61%;width:48.51%;height:15.83%"></a>
+        <a href="#defense" aria-label="05 Defense" style="left:50.50%;top:76.04%;width:48.51%;height:9.65%"></a>
+        <a href="#damage" aria-label="06 Airframe" style="left:50.50%;top:86.26%;width:48.51%;height:13.13%"></a>
+      </div>
+      <figcaption><span lang="en">Portrait layout · Select any of the six displays</span><span lang="ru">Вертикальная панель · Нажми на любой из шести приборов</span></figcaption>
+    </figure>
+  </div>
+</div>
+
+<div class="guide wrap">
+<nav class="nav">
+  <span class="phase"><span lang="en">Contents</span><span lang="ru">Содержание</span></span>
+  <a href="#start"><em>00</em><span lang="en">Getting started</span><span lang="ru">Начало работы</span></a>
+  <a href="#aircraft"><em>01</em><span lang="en">Aircraft</span><span lang="ru">Системы борта</span></a>
+  <a href="#attitude"><em>02</em><span lang="en">Attitude</span><span lang="ru">Авиагоризонт</span></a>
+  <a href="#map"><em>03</em><span lang="en">Tactical map</span><span lang="ru">Карта</span></a>
+  <a href="#armament"><em>04</em><span lang="en">Armament</span><span lang="ru">Вооружение</span></a>
+  <a href="#defense"><em>05</em><span lang="en">Defense</span><span lang="ru">Защита</span></a>
+  <a href="#damage"><em>06</em><span lang="en">Airframe</span><span lang="ru">Повреждения</span></a>
+  <a href="#alerts"><em>07</em><span lang="en">Warnings</span><span lang="ru">Предупреждения</span></a>
+  <a href="#demo"><em>08</em><span lang="en">Demo scenarios</span><span lang="ru">Сценарии демо</span></a>
+</nav>
+<article>
+<section id="start">
+<div class="phase">00 &nbsp;/&nbsp; Getting started</div>
+<h2><span lang="en">Read the top bar</span><span lang="ru">Верхняя строка</span></h2>
+<p><span lang="en">Check the aircraft code and connection status first. <strong>LIVE</strong> means the panel is reading your current aircraft. <strong>DEMO</strong> means the panel is simulating a flight. A dash (—) means a reading is unavailable.</span><span lang="ru">Сначала проверь код борта и состояние подключения. При <strong>LIVE</strong> панель получает данные твоего борта, при <strong>DEMO</strong> показывает учебный полёт. Прочерк (—) означает, что показание недоступно.</span></p>
+<dl>
+<div><dt>RANK / FUNDS</dt><dd><span lang="en">The chevrons light up on promotion. M, B and T mean millions, billions and trillions. Hover over Funds for the full balance.</span><span lang="ru">Шевроны загораются при повышении ранга. M, B и T означают миллионы, миллиарды и триллионы. Наведи указатель на Funds, чтобы увидеть всю сумму.</span></dd></div>
+<div><dt>DISPLAY</dt><dd><span lang="en">Set the scale from 75% to 115% and choose a preset colour or your own. Each Reset button restores one setting. The default scale is 85%. Open Third-party licenses here to read the software and font notices.</span><span lang="ru">Выбери масштаб от 75 до 115% и настрой цвет по образцу или вручную. У каждого параметра своя кнопка Reset. Исходный масштаб — 85%. В разделе Third-party licenses доступны лицензии библиотек и шрифтов.</span></dd></div>
+<div><dt>METRIC / AVIATION</dt><dd><span lang="en">Toggle speed, height, climb rate and map distance between km/h, m, m/s and km or kt, ft, ft/min and NM. The label shows the current system.</span><span lang="ru">Переключай единицы скорости, высоты, вертикальной скорости и расстояния на карте. Metric — км/ч, м, м/с и км. Aviation — узлы, футы, футы в минуту и морские мили. На кнопке видна текущая система.</span></dd></div>
+<div><dt>DEMO</dt><dd><span lang="en">On the live panel, Demo pauses the connection to the game. Exit demo reconnects. The standalone demo always uses simulated data.</span><span lang="ru">На игровой панели Demo приостанавливает связь с игрой, а Exit demo восстанавливает её. Отдельная демоверсия всегда работает на учебных данных.</span></dd></div>
+<div><dt>FULLSCREEN</dt><dd><span lang="en">Select the four corners at the right edge of the bar to enter or leave full screen. Display preferences are saved by the browser for each panel address.</span><span lang="ru">Кнопка с четырьмя уголками справа включает и выключает полноэкранный режим. Браузер запоминает настройки отдельно для каждого адреса панели.</span></dd></div>
+</dl>
+<h3><span lang="en">From a cold start to flight</span><span lang="ru">От холодного старта до полёта</span></h3>
+<p><span lang="en"><strong>WAITING</strong> appears while the game has no aircraft for you. Once aboard, a cold cockpit can show <strong>STANDBY</strong>. Start the engines in the game with Toggle Engine or advance the throttle. The displays wake in sequence over 4.4 seconds. Click the centre of the map to skip the animation.</span><span lang="ru">В режиме <strong>WAITING</strong> игра ещё не передаёт данные твоего борта. До пуска на холодном борту дисплеи могут показывать <strong>STANDBY</strong>. В игре нажми Toggle Engine или добавь газ. За 4,4 секунды экраны включатся по очереди. Нажми по центру карты, чтобы пропустить анимацию.</span></p>
+<p><span lang="en">Warnings and reduced-motion settings can skip startup. If the connection status changes to <strong>NO SIGNAL</strong> or <strong>OFFLINE</strong>, check the game and the panel address. The browser retries automatically.</span><span lang="ru">Предупреждения и настройка уменьшения движения могут пропустить анимацию. Если в шапке появились <strong>NO SIGNAL</strong> или <strong>OFFLINE</strong>, проверь игру и адрес панели. Браузер пытается восстановить соединение автоматически.</span></p>
+<a class="try" href="../demo/index.html?demo=startup"><span lang="en">Try Startup</span><span lang="ru">Демо · Startup</span></a>
+</section>
+
+<section id="aircraft">
+<div class="phase">01 &nbsp;/&nbsp; Aircraft</div>
+<h2><span lang="en">Engines and aircraft systems</span><span lang="ru">Двигатели и системы борта</span></h2>
+<div class="split">
+<div>
+<p><span lang="en">Read <strong>FUEL</strong> on the left and throttle input <strong>THR</strong> on the right. Helicopters show collective <strong>COLL</strong> there. The dials show engine RPM as a percentage. L and R mark left and right.</span><span lang="ru">Слева показан остаток топлива <strong>FUEL</strong>, справа — положение газа <strong>THR</strong> или общий шаг винта <strong>COLL</strong> на вертолёте. На шкалах в центре видны обороты двигателей в процентах. L и R указывают на левую и правую стороны.</span></p>
+<dl>
+<div><dt>GEAR DOWN</dt><dd><span lang="en">Grey when retracted, flashing amber in transit, steady amber when locked down.</span><span lang="ru">Серый — шасси убрано. Мигает янтарным во время движения и горит постоянно после фиксации в выпущенном положении.</span></dd></div>
+<div><dt>RADAR</dt><dd><span lang="en">Lit while your radar emits. Hatching indicates no radar is fitted.</span><span lang="ru">Горит, когда твоя РЛС излучает. Штриховка означает отсутствие РЛС на борту.</span></dd></div>
+<div><dt>AIRBRAKE</dt><dd><span lang="en">Lit when the airbrake is deployed.</span><span lang="ru">Горит при раскрытом воздушном тормозе.</span></dd></div>
+<div><dt>A/B</dt><dd><span lang="en">Lights separately for each engine using afterburner.</span><span lang="ru">Показывает работу форсажа отдельно для каждого двигателя.</span></dd></div>
+</dl>
+</div>
+<figure>
+<a class="detail" href="../media/aircraft.png" aria-labelledby="fig-1"><img loading="lazy" width="685" height="459" style="height:auto" alt="" src="../media/aircraft.png"></a>
+<figcaption id="fig-1"><span class="fig-id">AIRCRAFT ↗</span><span lang="en">Chicane · Both engines are nominal. The rotor is at 258 RPM and both rotor alerts are lit.</span><span lang="ru">Chicane · Оба двигателя исправны. Несущий винт вращается со скоростью 258 об/мин, горят обе лампы предупреждения.</span></figcaption>
+</figure>
+</div>
+<h3><span lang="en">Engine and rotor indications</span><span lang="ru">Состояние двигателя и винта</span></h3>
+<p><span lang="en"><strong>NOMINAL</strong> means normal operation. A grey <strong>OFFLINE</strong> by the dial means ignition is off. RPM can still be falling. Amber <strong>FAULT</strong> indicates damage and red <strong>INOP</strong> indicates failure. Both take priority over OFFLINE.</span><span lang="ru"><strong>NOMINAL</strong> означает исправность. Серая плашка <strong>OFFLINE</strong> на приборе появляется при выключенном зажигании. Обороты ещё могут снижаться. Янтарный <strong>FAULT</strong> означает повреждение, красный <strong>INOP</strong> — отказ. Оба сигнала важнее OFFLINE.</span></p>
+<p><span lang="en">Chicane and Ibis show main rotor speed in RPM, <strong>LOW RPM</strong> for low rotor speed and <strong>VRS</strong> for vortex ring state. Cricket combines the turbine and propeller in one gauge with the more severe fault. Tarantula pairs each propeller with its engine. With ignition on, propeller speed below 90% appears in red.</span><span lang="ru">У Chicane и Ibis строка ROTOR показывает обороты несущего винта в минуту. <strong>LOW RPM</strong> предупреждает о низких оборотах, <strong>VRS</strong> — о режиме вихревого кольца. На Cricket турбина и винт делят один прибор с наиболее серьёзным из двух отказов. На Tarantula у каждой турбины показаны обороты её винта. При включённом зажигании обороты воздушного винта ниже 90% выделяются красным.</span></p>
+<h3><span lang="en">Commanded and actual positions</span><span lang="ru">Команда и фактическое положение</span></h3>
+<p><span lang="en">For <strong>SWEEP</strong> (wings), <strong>TILT</strong> (rotor tilt) and <strong>NOZZLE</strong> (thrust vector), the triangle marks the requested angle. The line and number track the actual angle. On the C-75 the line shows average reverser deployment. <strong>PUSHER</strong> and <strong>REPULSOR</strong> show commands only.</span><span lang="ru">На шкалах <strong>SWEEP</strong> (стреловидность крыла), <strong>TILT</strong> (наклон винтов) и <strong>NOZZLE</strong> (поворот сопла) треугольник отмечает заданный угол, а риска и число — текущий. У C-75 риска показывает среднее раскрытие реверса. <strong>PUSHER</strong> и <strong>REPULSOR</strong> показывают только команду.</span></p>
+<a class="try" href="../demo/index.html?demo=chicane"><span lang="en">Try Chicane</span><span lang="ru">Демо · Chicane</span></a>
+</section>
+
+<section id="attitude">
+<div class="phase">02 &nbsp;/&nbsp; Attitude</div>
+<h2><span lang="en">Read the horizon</span><span lang="ru">Чтение авиагоризонта</span></h2>
+<div class="split">
+<div>
+<p><span lang="en">The fixed white symbol represents your aircraft. The horizon and pitch ladder move around it. Negative pitch marks are dashed. Read heading in the top right, pitch and bank in degrees at the bottom.</span><span lang="ru">Неподвижная белая метка обозначает твой борт. Вокруг неё движутся горизонт и шкала тангажа. Штрихи ниже горизонта пунктирные. Справа вверху виден курс, внизу — тангаж и крен в градусах.</span></p>
+<dl>
+<div><dt><span lang="en">LEFT</span><span lang="ru">СЛЕВА</span></dt><dd><span lang="en">Speed and load factor in G.</span><span lang="ru">Скорость и перегрузка в единицах G.</span></dd></div>
+<div><dt><span lang="en">RIGHT</span><span lang="ru">СПРАВА</span></dt><dd><span lang="en">Vertical speed, altitude, then radar altitude <strong>R[…]</strong> above the surface. A plus sign means a climb.</span><span lang="ru">Сверху вниз — вертикальная скорость, высота и радиовысота <strong>R[…]</strong> над поверхностью. Знак «+» означает набор высоты.</span></dd></div>
+</dl>
+<a class="try" href="../demo/index.html?demo=stall"><span lang="en">Try Stall</span><span lang="ru">Демо · Stall</span></a>
+</div>
+<figure>
+<a class="detail" href="../media/attitude.png" aria-labelledby="fig-2"><img loading="lazy" width="685" height="441" style="height:auto" alt="" src="../media/attitude.png"></a>
+<figcaption id="fig-2"><span class="fig-id">ATTITUDE ↗</span><span lang="en">Heading 261°, bank +15.8°. Altitude is 1,434 m with 1,209 m below the aircraft.</span><span lang="ru">Курс 261°, крен +15,8°. Высота 1434 м, под бортом 1209 м до поверхности.</span></figcaption>
+</figure>
+</div>
+</section>
+
+<section id="map">
+<div class="phase">03 &nbsp;/&nbsp; Tactical map</div>
+<h2><span lang="en">Navigate the map</span><span lang="ru">Работа с картой</span></h2>
+<div class="split">
+<div>
+<p><span lang="en">Drag to pan. Zoom with the mouse wheel or <strong>− / +</strong>. Select <strong>Fit</strong> for the whole area or <strong>Follow</strong> to return to your aircraft and last manual zoom. <strong>N ↑</strong> keeps north up and <strong>HDG ↑</strong> puts your heading at the top.</span><span lang="ru">Перетаскивай карту для обзора. Меняй масштаб колёсиком или кнопками <strong>− / +</strong>. <strong>Fit</strong> показывает карту целиком, <strong>Follow</strong> возвращает слежение за бортом и последний ручной масштаб. В режиме <strong>N ↑</strong> сверху север, в режиме <strong>HDG ↑</strong> — направление полёта по курсу.</span></p>
+<div class="key">
+<span><b aria-hidden="true" style="--swatch:#fff">◀</b><span lang="en">Your aircraft</span><span lang="ru">Твой борт</span></span>
+<span><b aria-hidden="true" style="--swatch:#68c4ff">◇</b><span lang="en">Friendly</span><span lang="ru">Союзник</span></span>
+<span><b aria-hidden="true" style="--swatch:#ff907e">◇</b><span lang="en">Hostile</span><span lang="ru">Противник</span></span>
+<span><b aria-hidden="true" style="--swatch:#ffd27d">⛶</b><span lang="en">Selected target</span><span lang="ru">Выбранная цель</span></span>
+<span><b aria-hidden="true" style="--swatch:#66e6ff">↗</b><span lang="en">Your missile</span><span lang="ru">Твоя ракета</span></span>
+<span><b aria-hidden="true" style="--swatch:#b8c4c5">?</b><span lang="en">Last known position</span><span lang="ru">Последняя позиция</span></span>
+</div>
+<h3><span lang="en">Bearing and range</span><span lang="ru">Азимут и дальность</span></h3>
+<p><span lang="en">Select a target in the game to read its bearing and distance at bottom right. With no selection and Route on, the readout uses the first waypoint. Clicking the map sends no commands to the game.</span><span lang="ru">Выбери цель в игре. Справа внизу появятся азимут и дальность до неё. Если цели нет, при включённом Route показаны данные первой точки маршрута. Щелчок по карте не передаёт команды в игру.</span></p>
+<a class="try" href="../demo/index.html?demo=salvo"><span lang="en">Try Salvo</span><span lang="ru">Демо · Salvo</span></a>
+</div>
+<figure>
+<a class="detail" href="../media/map.png" aria-labelledby="fig-3"><img loading="lazy" width="1385" height="1189" style="height:auto" alt="" src="../media/map.png"></a>
+<figcaption id="fig-3"><span class="fig-id">MAP ↗</span><span lang="en">Salvo · The selected FS-12 is 17 km away at 303°. The cyan label groups twelve AGM-48 missiles.</span><span lang="ru">Salvo · До выбранного FS-12 по азимуту 303° осталось 17 км. Голубая подпись объединяет двенадцать AGM-48.</span></figcaption>
+</figure>
+</div>
+<h3><span lang="en">Layers and presets</span><span lang="ru">Слои и режимы в Layers</span></h3>
+<p><span lang="en">Choose a preset, then fine-tune individual layers. The browser remembers these choices and your map orientation. After switching aircraft, a freely panned view starts over the new aircraft.</span><span lang="ru">Выбери режим, затем настрой отдельные слои. Браузер запоминает выбор и ориентацию карты. После смены борта свободный обзор начинается над новым бортом.</span></p>
+<dl>
+<div><dt>Full / Combat / Air</dt><dd><span lang="en">Full includes buildings and allied ground units. Combat hides both. Air also hides land and sea contacts. All three keep friendly aircraft visible and hide neutral contacts.</span><span lang="ru">Full включает здания и союзную наземную технику. Combat скрывает их. Air дополнительно убирает наземные и морские контакты. Все три режима оставляют союзную авиацию и скрывают нейтральные объекты.</span></dd></div>
+<div><dt>Air / Land / Sea</dt><dd><span lang="en">Filter contacts by type. Use Friendly, Neutral, Buildings and Allied ground for finer control. A selected contact can remain visible through type filters.</span><span lang="ru">Фильтруй контакты по типу. Для более точного отбора используй Friendly, Neutral, Buildings и Allied ground. Выбранная цель может оставаться видимой при отключённом слое её типа.</span></dd></div>
+<div><dt>Bases / Guides</dt><dd><span lang="en">Show airfields and runway extensions. An × after the airfield name marks a closed airfield.</span><span lang="ru">Аэродромы и продолжения осей ВПП. Знак × после названия означает, что аэродром закрыт.</span></dd></div>
+<div><dt>Route / Objectives</dt><dd><span lang="en">Show waypoints and numbered mission objectives. Several points can belong to the same objective.</span><span lang="ru">Точки маршрута и пронумерованные задачи миссии. У одной задачи может быть несколько точек.</span></dd></div>
+<div><dt>Trails / Rings / Labels</dt><dd><span lang="en">Toggle recent aircraft tracks, range rings and map labels. Zoom in to separate crowded markers.</span><span lang="ru">Включай следы авиации, кольца дальности и подписи. Увеличь масштаб, чтобы разделить близкие отметки.</span></dd></div>
+<div><dt>Own missiles</dt><dd><span lang="en">Show launches from your aircraft. A dashed line points to each missile’s target when its position is known to your side. Incoming missile alerts remain active regardless of layer settings.</span><span lang="ru">Показывает ракеты твоего борта. Пунктир указывает на цель каждой ракеты, если позиция цели известна твоей стороне. Настройки слоёв не отключают предупреждения о входящих ракетах.</span></dd></div>
+</dl>
+</section>
+
+<section id="armament">
+<div class="phase">04 &nbsp;/&nbsp; Armament</div>
+<h2><span lang="en">Check weapon stations</span><span lang="ru">Станции вооружения</span></h2>
+<div class="split">
+<div>
+<p><span lang="en">The highlighted row follows your in-game selection. Each row groups a weapon station, which may cover several hardpoints. Read the first number as remaining ammunition and the second as capacity, when known. <strong>EMPTY</strong> means the station is depleted.</span><span lang="ru">Подсветка следует за выбором оружия в игре. Строка соответствует станции, которая может объединять несколько точек подвески. Первое число — остаток боезапаса, второе — вместимость, если она известна. <strong>EMPTY</strong> означает, что боезапас исчерпан.</span></p>
+<p><span lang="en"><strong>WEAPONS LOCK</strong> appears when the selected station is locked. Check the padlock and amber stripes on each row. The turret and external stores can have different lock states.</span><span lang="ru">При блокировке выбранной станции загорается <strong>WEAPONS LOCK</strong>. Обрати внимание на значок замка и янтарную штриховку в каждой строке. У турели и внешних подвесок блокировка может отличаться.</span></p>
+<a class="try" href="../demo/index.html?demo=lock"><span lang="en">Try Lock cycle</span><span lang="ru">Демо · Lock cycle</span></a>
+</div>
+<figure>
+<a class="detail" href="../media/armament.png" aria-labelledby="fig-4"><img loading="lazy" width="685" height="363" style="height:auto" alt="" src="../media/armament.png"></a>
+<figcaption id="fig-4"><span class="fig-id">ARMAMENT ↗</span><span lang="en">IR missile is selected with three of four rounds left. The practice bombs are depleted.</span><span lang="ru">Выбраны ракеты с ИК-наведением. Остались три из четырёх. Учебные бомбы израсходованы.</span></figcaption>
+</figure>
+</div>
+</section>
+
+<section id="defense">
+<div class="phase">05 &nbsp;/&nbsp; Defense</div>
+<h2><span lang="en">Read countermeasures</span><span lang="ru">Средства защиты</span></h2>
+<div class="split">
+<div>
+<p><span lang="en">The arrow marks the selected countermeasure. <strong>ECM ACTIVE</strong> lights only when the jammer transmits. Select the ECM demo and watch the arrow move to Capacitor before the lamp turns on.</span><span lang="ru">Стрелка показывает выбранную контрмеру. <strong>ECM ACTIVE</strong> загорается только при излучении помех. В сценарии ECM стрелка переходит на Capacitor раньше, чем загорается лампа.</span></p>
+<p><span lang="en">Each filled <strong>Flares</strong> cell represents one flare. Each <strong>Capacitor</strong> cell represents 1% charge. A reserve of 20% or less turns amber. Aircraft without a jammer have no capacitor display.</span><span lang="ru">Одна заполненная ячейка <strong>Flares</strong> — одна ловушка. Ячейка <strong>Capacitor</strong> — 1% заряда. При остатке 20% или меньше шкала становится янтарной. На борту без постановщика помех индикатор заряда отсутствует.</span></p>
+<a class="try" href="../demo/index.html?demo=ecm"><span lang="en">Try ECM</span><span lang="ru">Демо · ECM</span></a>
+</div>
+<figure>
+<a class="detail" href="../media/defense.png" aria-labelledby="fig-5"><img loading="lazy" width="685" height="221" style="height:auto" alt="" src="../media/defense.png"></a>
+<figcaption id="fig-5"><span class="fig-id">DEFENSE ↗</span><span lang="en">ECM is active. The aircraft has 72 flares left and 164 kJ of charge (82%).</span><span lang="ru">Постановщик помех работает. Осталось 72 ловушки и 164 кДж заряда (82%).</span></figcaption>
+</figure>
+</div>
+</section>
+
+<section id="damage">
+<div class="phase">06 &nbsp;/&nbsp; Airframe</div>
+<h2><span lang="en">Locate structural damage</span><span lang="ru">Где повреждён борт</span></h2>
+<div class="split">
+<div>
+<p><span lang="en">The silhouette faces up. Hover over a part in the list or use Tab to highlight it. When several parts share a region, the diagram shows the most severe known damage. The list keeps the details separate.</span><span lang="ru">На схеме нос направлен вверх. Наведи указатель на строку детали или выбери её клавишей Tab. Если в одной зоне несколько деталей, схема показывает самое серьёзное известное повреждение. В списке видна каждая деталь.</span></p>
+<p><span lang="en"><strong>HIT</strong> counts affected parts. <strong>DMG</strong> means damaged, <strong>CRIT</strong> critical and <strong>LOST</strong> detached. <strong>N/A</strong> marks an unknown condition and does not add to HIT. If no drawing is available, use the list.</span><span lang="ru"><strong>HIT</strong> — число пострадавших деталей. <strong>DMG</strong> означает повреждение, <strong>CRIT</strong> — критическое состояние, <strong>LOST</strong> — отрыв. Метка <strong>N/A</strong> означает отсутствие данных и не увеличивает HIT. Если схемы нет, используй список.</span></p>
+<a class="try" href="../demo/index.html?demo=damage"><span lang="en">Try Airframe</span><span lang="ru">Демо · Airframe</span></a>
+</div>
+<figure>
+<a class="detail" href="../media/damage.png" aria-labelledby="fig-6"><img loading="lazy" width="685" height="301" style="height:auto" alt="" src="../media/damage.png"></a>
+<figcaption id="fig-6"><span class="fig-id">DAMAGE ↗</span><span lang="en">Rotor damage · The tail rotor is gone, the right engine is critical and the left wing is damaged.</span><span lang="ru">Rotor damage · Потерян хвостовой винт, правый двигатель в критическом состоянии, левое крыло повреждено.</span></figcaption>
+</figure>
+</div>
+</section>
+
+<section id="alerts">
+<div class="phase">07 &nbsp;/&nbsp; Warnings</div>
+<h2><span lang="en">Recognise a warning</span><span lang="ru">Как читать предупреждения</span></h2>
+<div class="split">
+<div>
+<p><span lang="en"><strong>STALL</strong> flashes below the horizon when the active HUD reports a stall. <strong>FIRE</strong> takes priority on this display. Its source is given as the number of tanks on fire or the affected engine, or both.</span><span lang="ru">Если активный ИЛС сообщает о сваливании, под горизонтом мигает <strong>STALL</strong>. У предупреждения <strong>FIRE</strong> приоритет на этом экране. Под ним указаны число горящих баков, обозначение двигателя или оба источника.</span></p>
+<p class="warning"><span lang="en"><strong>Fire reporting can be incomplete.</strong> The game may omit an engine fire flag. Check the aircraft in the game even if the panel shows no fire.</span><span lang="ru"><strong>Показания о пожаре могут быть неполными.</strong> Игра иногда не передаёт флаг пожара двигателя. Проверь борт в игре, даже если предупреждения на панели нет.</span></p>
+</div>
+<figure>
+<a class="detail" href="../media/fire.png" aria-labelledby="fig-7"><img loading="lazy" width="685" height="441" style="height:auto" alt="" src="../media/fire.png"></a>
+<figcaption id="fig-7"><span class="fig-id">FIRE ↗</span><span lang="en">Fire · The alert identifies one burning tank and engine 2R.</span><span lang="ru">Fire · Горят один бак и правый двигатель 2R.</span></figcaption>
+</figure>
+</div>
+<dl>
+<div class="alert"><dt>MISSILE</dt><dd><span lang="en">The banner above the map groups incoming threats by seeker type. IR ×2 means two infrared-guided threats. UNKNOWN means the seeker type is unclear. If your side knows a missile’s position, its marker and range flash on the map. FIRE and MISSILE can appear together.</span><span lang="ru">Над картой угрозы сгруппированы по типу наведения. IR ×2 — две ракеты с ИК-наведением. UNKNOWN — тип не распознан. Если твоя сторона знает позицию ракеты, на карте мигают её отметка и дальность. FIRE и MISSILE могут появиться одновременно.</span></dd></div>
+<div class="alert"><dt>EJECTION</dt><dd><span lang="en">The map shows the alert for 4.5 seconds. The other five displays freeze, fade to LINK LOST and wait for a new aircraft. This indicates ejection from the aircraft. Pilot survival is unknown.</span><span lang="ru">Карта показывает предупреждение 4,5 секунды. Пять остальных приборов замирают, гаснут до LINK LOST и ждут нового борта. Сигнал означает катапультирование. Судьба пилота неизвестна.</span></dd></div>
+</dl>
+</section>
+
+<section id="demo">
+<div class="phase">08 &nbsp;/&nbsp; Demo scenarios</div>
+<h2><span lang="en">Practise in the demo</span><span lang="ru">Учебные сценарии</span></h2>
+<p><span lang="en">Open the <a href="../demo/index.html">standalone demo</a> and choose a scenario in the top bar. The links below load individual scenes. For the other entries, select the exact name from the list. The Eject button plays the simulated ejection sequence and returns to Normal.</span><span lang="ru">Открой <a href="../demo/index.html">автономное демо</a> и выбери сценарий в верхней строке. Ссылки ниже запускают отдельные сцены. Остальные найди в списке по названию. Кнопка Eject запускает учебное катапультирование и возвращает панель в режим Normal.</span></p>
+
+<h3><span lang="en">Flight and systems</span><span lang="ru">Полёт и системы</span></h3>
+<dl class="scenario-list">
+<div><dt><a href="../demo/index.html">Normal</a></dt><dd><span lang="en">Fly with all six displays.</span><span lang="ru">Все шесть экранов в полёте.</span></dd></div>
+<div><dt><a href="../demo/index.html?demo=startup">Startup</a> / <a href="../demo/index.html?demo=shutdown">Shutdown</a></dt><dd><span lang="en">Watch the displays wake, then see engine spin-down, restart, promotion and funds.</span><span lang="ru">Проследи за включением экранов, остановкой и повторным запуском двигателей, рангом и балансом.</span></dd></div>
+<div><dt>Gear cycle / Airbrake / Afterburner</dt><dd><span lang="en">Compare the gear transition, deployed airbrake and afterburner lamps.</span><span lang="ru">Сравни лампы движения шасси, раскрытого воздушного тормоза и форсажа.</span></dd></div>
+<div><dt>Single engine / Four engines</dt><dd><span lang="en">Compare engine layouts and check the variable-sweep wing on the AB-4.</span><span lang="ru">Сравни расположение шкал и понаблюдай за изменением стреловидности крыла AB-4.</span></dd></div>
+<div><dt>Weapons lock / <a href="../demo/index.html?demo=lock">Lock cycle</a></dt><dd><span lang="en">Compare a locked station with a repeating safety cycle.</span><span lang="ru">Посмотри постоянную блокировку станции и цикл включения и снятия блокировки.</span></dd></div>
+<div><dt><a href="../demo/index.html?demo=ecm">ECM</a></dt><dd><span lang="en">Track selection, jamming and the switch back to flares.</span><span lang="ru">Выбор РЭБ, излучение и возврат к ловушкам.</span></dd></div>
+<div><dt><a href="../demo/index.html?demo=salvo">Salvo</a> / <a href="../demo/index.html?demo=objectives">Capture airbase</a></dt><dd><span lang="en">Find a grouped missile salvo and several markers for one objective.</span><span lang="ru">Найди группу ракет одного залпа и несколько отметок одной задачи.</span></dd></div>
+</dl>
+<h3><span lang="en">Abnormal indications</span><span lang="ru">Нештатные показания</span></h3>
+<dl class="scenario-list">
+<div><dt>Fault / INOP / No data</dt><dd><span lang="en">Compare a damaged engine, an engine failure and missing readings.</span><span lang="ru">Отличи повреждение двигателя от отказа и пропуска данных.</span></dd></div>
+<div><dt>Fire / Missile / <a href="../demo/index.html?demo=stall">Stall</a> / Eject</dt><dd><span lang="en">See simultaneous fire and missile alerts, multiple seeker types, stall and ejection.</span><span lang="ru">Одновременные пожар и ракетная тревога, разные типы наведения, сваливание и катапультирование.</span></dd></div>
+<div><dt><a href="../demo/index.html?demo=damage">Airframe</a> / Rotor damage / Bomber damage</dt><dd><span lang="en">Compare damage reports on the FS-12, SAH-46 and AB-4.</span><span lang="ru">Сравни схемы повреждений FS-12, SAH-46 и AB-4.</span></dd></div>
+<div><dt>Damage cycle</dt><dd><span lang="en">Follow changing damage severity on the Cricket.</span><span lang="ru">Проследи за развитием повреждений на Cricket.</span></dd></div>
+</dl>
+<h3><span lang="en">Aircraft variants</span><span lang="ru">Особенности бортов</span></h3>
+<dl class="scenario-list">
+<div><dt><a href="../demo/index.html?demo=chicane">Chicane</a> / <a href="../demo/index.html?demo=ibis">Ibis</a></dt><dd><span lang="en">Check collective, rotor speed and alerts. Look for the pusher control on the Ibis.</span><span lang="ru">Проверь общий шаг, обороты несущего винта и предупреждения. Найди шкалу толкающего винта на Ibis.</span></dd></div>
+<div><dt>Cricket / <a href="../demo/index.html?demo=cricket">Cricket lock</a></dt><dd><span lang="en">Compare turret and store locks. Watch propeller RPM change in Cricket lock.</span><span lang="ru">Сравни блокировку турели и подвесок. В Cricket lock следи за изменением оборотов винта.</span></dd></div>
+<div><dt><a href="../demo/index.html?demo=tarantula">Tarantula</a></dt><dd><span lang="en">Follow four engine and propeller pairs and the tilt angle.</span><span lang="ru">Наблюдай за четырьмя парами двигателей и винтов, а также за углом наклона.</span></dd></div>
+<div><dt><a href="../demo/index.html?demo=vortex">Vortex</a> / <a href="../demo/index.html?demo=vagrant">Vagrant</a> / <a href="../demo/index.html?demo=medusa">Medusa</a></dt><dd><span lang="en">Compare the target and actual nozzle angles.</span><span lang="ru">Сравни заданный и текущий углы поворота сопла.</span></dd></div>
+<div><dt><a href="../demo/index.html?demo=mercator">Mercator</a> / <a href="../demo/index.html?demo=repulsor">Repulsor</a></dt><dd><span lang="en">Follow reverse thrust deployment or the repulsor command.</span><span lang="ru">Проверь раскрытие реверса или команду REPULSOR.</span></dd></div>
+</dl>
+</section>
+</article>
+</div>
+</main>
+<footer>
+<div class="wrap">
+<div class="foot-links">
+  <strong>Nuclear Option Companion · ToxIgor</strong>
+  <a href="#top"><span lang="en">Back to top</span><span lang="ru">Наверх</span> ↑</a>
+  <a href="https://github.com/toxigor/nuclear-option-companion">GitHub</a>
+  <a href="https://github.com/toxigor/nuclear-option-companion/issues/new"><span lang="en">Report an issue</span><span lang="ru">Сообщить о проблеме</span></a>
+</div>
+<p><span lang="en">An independent fan-made mod by ToxIgor. <a href="https://linktr.ee/shockfrontstudios">Shockfront Studios</a> develops and publishes <a href="https://store.steampowered.com/app/2168680/">Nuclear Option</a>. The author has no affiliation with the studio.</span><span lang="ru">Полностью фанатский мод от ToxIgor. Разработчик и издатель <a href="https://store.steampowered.com/app/2168680/">Nuclear Option</a> — <a href="https://linktr.ee/shockfrontstudios">Shockfront Studios</a>. Автор мода никак не связан со студией.</span></p>
+<h3><a href="https://store.steampowered.com//eula/2168680_eula_0"><span lang="en">Rights holder notice</span><span lang="ru">Уведомление правообладателя</span> · EULA §5.2</a></h3>
+<div lang="en-US">
+<p>This project is an unofficial community modification and is not affiliated with, sponsored by, or endorsed by Shockfront Studios Pty Ltd. Original Nuclear Option assets, vehicle designs, audio, and code are Copyright Shockfront Studios Pty Ltd 2026. All rights reserved.</p>
+<p>Nuclear Option, the Nuclear Option logo, Shockfront Studios, the Shockfront Studios logo, and all associated logos, illustrations, images, names, vehicles, aircraft, locations, weapons, characters, and the distinctive likeness thereof, are either ® or ™, and/or © Shockfront Studios Pty Ltd, variably registered around the world. Developed and published by Shockfront Studios Pty Ltd. All other trademarks, logos, and copyrights are property of their respective owners.</p>
+</div>
+</div>
+</footer>
+<dialog aria-labelledby="zoom-label">
+<button type="button"><span lang="en">Close</span><span lang="ru">Закрыть</span> ×</button>
+<figure><img alt=""><figcaption id="zoom-label"></figcaption></figure>
+</dialog>
+</body>
+</html>

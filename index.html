@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuclear Option Companion · ToxIgor</title>
+<meta name="description" content="Try the instruments, damage display and tactical map of a second-screen fan mod for Nuclear Option.">
+<meta property="og:image" content="https://toxigor.github.io/nuclear-option-companion/media/social.png">
+<link rel="icon" href="media/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="guide/guide.css">
+<script>if(new URLSearchParams(location.search).get('lang')==='ru')document.documentElement.lang='ru'</script>
+<style>
+.wrap {width:min(1140px,92%)}
+:root[lang=en] [hreflang=en],:root[lang=ru] [hreflang=ru] {color:white;box-shadow:inset 0 -2px var(--green)}
+h1 img {width:100%;border-bottom:1px solid var(--line)}
+.intro,.actions,.examples a {display:flex;align-items:center;gap:1.25rem}
+.intro {justify-content:space-between;padding:2.1rem 0}
+.actions {flex-shrink:0;flex-wrap:wrap}
+.actions a {font-weight:650;text-decoration:none}
+.actions .cta {font-size:1rem;padding:.7rem 1.1rem}
+.examples {display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;padding:1rem 0 2.6rem}
+.examples a {flex-direction:column;align-items:stretch;text-decoration:none;gap:.7rem;font-weight:600}
+.examples picture {position:relative;background:#080e10;border:1px solid var(--line);aspect-ratio:1.42}
+.examples a:hover picture {border-color:var(--green)}
+.examples img {position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.examples b {float:right;color:var(--green)}
+footer p {max-width:none}
+footer p+p {margin-top:.7rem}
+@media(max-width:950px){.intro {flex-direction:column;align-items:flex-start;padding:1.5rem 0}.lead {max-width:65ch}}
+@media(max-width:700px){.examples {grid-template-columns:1fr}.actions {gap:1rem}.actions .cta {font-size:.92rem;padding:.6rem .8rem}}
+</style>
+</head>
+<body>
+<header><div class="top wrap">
+  <a class="brand" href="https://github.com/toxigor/nuclear-option-companion"><img alt="" src="media/favicon.svg">ToxIgor&nbsp; / &nbsp;GitHub ↗</a>
+  <nav class="languages" aria-label="Language"><a href="?lang=en" hreflang="en">EN</a><a href="?lang=ru" hreflang="ru">RU</a></nav>
+</div></header>
+<main class="wrap">
+  <h1><img src="media/banner.png" alt="Nuclear Option Companion"></h1>
+  <div class="intro">
+    <p class="lead"><span lang="en">Keep the map and instruments on a second screen while you fly. Try the panel here with simulated data. No game or installation required.</span><span lang="ru">Карта и приборы на втором экране во время полёта. Попробуй панель на учебных данных прямо в браузере. Игра и установка мода не нужны.</span></p>
+    <div class="actions">
+      <a class="cta" href="demo/index.html"><span lang="en">Launch demo</span><span lang="ru">Открыть демо</span> ↗</a>
+      <a lang="en" href="guide/index.html">Pilot’s guide →</a>
+      <a lang="ru" href="guide/index.html?lang=ru">Руководство →</a>
+    </div>
+  </div>
+  <div class="kicker"><span lang="en">Try a scenario</span><span lang="ru">Выбери сценарий</span></div>
+  <div class="examples">
+    <a href="demo/index.html">
+      <picture><source media="(prefers-reduced-motion: reduce)" srcset="media/attitude.png"><img alt="" src="media/attitude.webp"></picture>
+      <span><b aria-hidden="true">↗</b><span lang="en">Flight instruments</span><span lang="ru">Полётные приборы</span></span>
+    </a>
+    <a href="demo/index.html?demo=damage">
+      <picture><source media="(prefers-reduced-motion: reduce)" srcset="media/damage.png"><img alt="" src="media/damage.webp"></picture>
+      <span><b aria-hidden="true">↗</b><span lang="en">Airframe damage</span><span lang="ru">Повреждения борта</span></span>
+    </a>
+    <a href="demo/index.html?demo=shutdown">
+      <picture><source media="(prefers-reduced-motion: reduce)" srcset="media/aircraft.png"><img alt="" src="media/start.webp"></picture>
+      <span><b aria-hidden="true">↗</b><span lang="en">Engine restart</span><span lang="ru">Перезапуск двигателей</span></span>
+    </a>
+  </div>
+</main>
+<footer><div class="wrap">
+  <div class="foot-links">
+    <strong><span lang="en">Fan mod by ToxIgor for</span><span lang="ru">Фанатский мод ToxIgor для</span> <a href="https://store.steampowered.com/app/2168680/">Nuclear Option</a></strong>
+    <a href="demo/index.html?demo=salvo"><span lang="en">Salvo on the map</span><span lang="ru">Залп на карте</span></a>
+    <a href="LICENSE.md"><span lang="en">License</span><span lang="ru">Лицензия</span></a>
+    <a href="https://github.com/toxigor/nuclear-option-companion/issues">GitHub Issues</a>
+  </div>
+  <p>This project is an unofficial community modification and is not affiliated with, sponsored by, or endorsed by Shockfront Studios Pty Ltd. Original Nuclear Option assets, vehicle designs, audio, and code are Copyright Shockfront Studios Pty Ltd 2026. All rights reserved.</p>
+  <p>Nuclear Option, the Nuclear Option logo, Shockfront Studios, the Shockfront Studios logo, and all associated logos, illustrations, images, names, vehicles, aircraft, locations, weapons, characters, and the distinctive likeness thereof, are either ® or ™, and/or © Shockfront Studios Pty Ltd, variably registered around the world. Developed and published by Shockfront Studios Pty Ltd. All other trademarks, logos, and copyrights are property of their respective owners.</p>
+</div></footer>
+</body>
+</html>
