@@ -20,7 +20,7 @@ const standalone=index.source
   .replace('<title>Companion • Nuclear Option</title>', '<title>DEMO · Nuclear Option Companion</title>')
   .replace('<div id="app">','<div id="app" data-preview>')
 if (!standalone.includes('id="app" data-preview') || /(?:src|href)="\/assets\//.test(standalone)) throw Error('Demo is not standalone')
-const site=join(root,'dist','pages')
+const site=process.argv[2] || join(root,'dist','pages')
 mkdirSync(join(site,'demo'),{recursive:true})
 const assets = {
   guide: ['index.html','guide.css','guide.js'],
