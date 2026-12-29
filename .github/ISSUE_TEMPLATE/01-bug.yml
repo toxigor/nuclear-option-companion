@@ -1,0 +1,54 @@
+name: Bug report / Ошибка
+description: Something broke or a reading looks wrong. / Что-то не работает или прибор показывает неверные данные.
+title: "[Bug] "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Public issue · Публичное обсуждение**
+
+        English or Russian is welcome. Remove player names, Steam IDs, IP addresses and personal paths from screenshots and log excerpts. Please leave out full logs and exploit instructions.
+
+        Можно писать по-русски или по-английски. Скрой имена игроков, Steam ID, IP-адреса и личные пути на снимках и в выдержках из логов. Не публикуй полные логи и способы эксплуатации уязвимостей.
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened? / Что произошло?
+      description: Which display or control was affected? / Укажи прибор или элемент управления.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect? / Какого результата ты ожидал?
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / Как повторить
+      description: Include the aircraft and mission or the demo scenario, if relevant. / Укажи борт и миссию или сценарий демо, если это важно.
+      placeholder: |
+        1.
+        2.
+        3.
+  - type: dropdown
+    id: connection
+    attributes:
+      label: Where did this happen? / Где возникла проблема?
+      options:
+        - Demo / Демо
+        - Gaming PC / Игровой ПК
+        - Another device over LAN / Другое устройство по LAN
+        - Installation or startup / Установка или запуск
+        - Other or unsure / Другое или не знаю
+  - type: input
+    id: versions
+    attributes:
+      label: Companion and game versions / Версии мода и игры
+      placeholder: Companion 0.8.0, Nuclear Option 0.35.4
+  - type: input
+    id: device
+    attributes:
+      label: Device, browser and resolution / Устройство, браузер и разрешение
+      placeholder: Android, Chrome, 1080 × 2400

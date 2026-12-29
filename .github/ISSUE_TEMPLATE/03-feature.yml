@@ -1,0 +1,29 @@
+name: Feature request / Предложение
+description: Suggest an improvement for pilots. / Предложи улучшение для пилотов.
+title: "[Feature] "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Suggestions are welcome in English or Russian. We can't promise implementation. This issue is public, so please leave out personal details.
+
+        Предложения принимаем на русском и английском без обязательств по реализации. Обсуждение публичное, не указывай личные данные.
+  - type: textarea
+    id: need
+    attributes:
+      label: What would you like to do? / Что хотелось бы сделать?
+      description: Describe a situation where the current panel falls short. / Расскажи, в какой ситуации сейчас чего-то не хватает.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: How could Companion help? / Как могла бы помочь панель?
+      description: A sketch or example is welcome. / Можно приложить эскиз или пример.
+  - type: textarea
+    id: game
+    attributes:
+      label: Where is this information available in the game? / Где в игре доступны эти данные?
+      description: For new readings or map symbols only. / Только для новых показаний или символов карты.

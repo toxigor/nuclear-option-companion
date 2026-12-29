@@ -1,0 +1,46 @@
+name: Fair play / Честная игра
+description: Did Companion reveal more than the game? / Панель показала больше, чем доступно в игре?
+title: "[Fair play] "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Public issue · Публичное обсуждение**
+
+        English or Russian is welcome. Remove player names, Steam IDs, IP addresses and personal paths from screenshots and log excerpts. Please leave out full logs and exploit instructions.
+
+        Можно писать по-русски или по-английски. Скрой имена игроков, Steam ID, IP-адреса и личные пути на снимках и в выдержках из логов. Не публикуй полные логи и способы эксплуатации уязвимостей.
+  - type: textarea
+    id: companion
+    attributes:
+      label: What did Companion show? / Что показала панель?
+      description: Identify the contact, symbol or reading that raised a concern. / Укажи контакт, символ или показание, которое вызвало вопрос.
+    validations:
+      required: true
+  - type: textarea
+    id: game
+    attributes:
+      label: What could you see in the game at that moment? / Что в тот же момент было видно в игре?
+      description: For map reports, compare with the full map if possible. / Если речь о карте, по возможности сравни с полной картой игры.
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Game mode / Режим игры
+      options:
+        - Single player / Одиночная игра
+        - Multiplayer / Сетевая игра
+        - Other or unsure / Другое или не знаю
+  - type: textarea
+    id: context
+    attributes:
+      label: Mission, aircraft and sequence of events / Миссия, борт и ход событий
+      description: When did the difference appear and how long did it last? / Когда возникло расхождение и как долго оно сохранялось?
+  - type: input
+    id: versions
+    attributes:
+      label: Companion and game versions / Версии мода и игры
+      placeholder: Companion 0.8.0, Nuclear Option 0.35.4
