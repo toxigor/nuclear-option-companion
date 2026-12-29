@@ -1,0 +1,7 @@
+{
+  "name": "NuclearOptionCompanion",
+  "version_number": "0.8.0",
+  "website_url": "",
+  "description": "Local tactical map, flight instruments, aircraft damage, stores, countermeasures and engine warnings for Nuclear Option.",
+  "dependencies": ["BepInEx-BepInExPack-5.4.2305"]
+}

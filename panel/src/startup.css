@@ -1,0 +1,103 @@
+/* Keep receiving frames and drawing the chart underneath the central screen. */
+:is(.standby,.idle) :is(.port,.starboard)>section,:is(.standby,.idle) .tools{
+  background:#010202;border-color:#101714
+}
+:is(.standby,.idle) :is(.port,.starboard)>section>:not(.bootDisplay),
+:is(.standby,.idle) .tools>*{visibility:hidden}
+.idle .viewport>.bootDisplay{background:#010202}
+.idle .notice{visibility:hidden}
+:is(.standby,.starting) .chart{background:#010202}
+.starting .tools{pointer-events:none}
+.startup,.startup:hover{
+  position:absolute;inset:0;width:100%;height:100%;padding:0;border:none;
+  cursor:pointer;background:#010202
+}
+.bootDisplay{
+  position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;
+  container-type:size;color:#87978d;text-align:center;white-space:nowrap
+}
+.bootCore{
+  position:relative;display:grid;justify-items:center;gap:.9em;
+  font:clamp(10px,2cqmin,20px)/1 var(--mono)
+}
+section>.bootDisplay .bootCore{font-size:min(6cqw,clamp(10px,3cqmin,15px))}
+.bootId{letter-spacing:.32em;padding-left:.32em}
+.bootTitle{
+  display:flex;align-items:center;gap:.6em;padding:.24em .7em;
+  font-size:1.25em;letter-spacing:.15em;border:1px solid #334139
+}
+.bootTitle:before{
+  content:'';width:.46em;height:.46em;background:#ffb54c;box-shadow:0 0 .48em #ff982b88
+}
+.bootHint{font-size:.78em;letter-spacing:.15em}
+/* The first line takes the place of the hint. Keep the lamp anchored as the log fills. */
+.bootLog{
+  display:grid;align-content:start;height:1em;gap:.55em;width:21em;
+  font-size:.82em;letter-spacing:.1em;text-align:left
+}
+.bootLog>span{
+  display:grid;grid-template-columns:6em max-content 1fr;align-items:center;
+  color:#75897e;white-space:pre
+}
+.bootLog>span>span:first-child{opacity:.72}
+.bootLog>span:last-child{color:#b7cfc1;text-shadow:0 0 .45em #a6ffc444}
+.bootLog>span:last-child:after{content:'';height:.86em;width:.48em;margin-left:.45em;background:currentColor}
+.ready .bootTitle:before{background:var(--signal);box-shadow:0 0 .48em var(--g)}
+.starting .bootDisplay:after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,#0002 0 1px,transparent 1px 3px)
+}
+@media(prefers-reduced-motion:no-preference){
+  .starting .startup{animation:openMap .25s calc(var(--wake-chart) + .24s) ease-out both}
+  .starting .bootLog>span:last-child:after{animation:blinkCursor .35s steps(1) infinite}
+  .starting .airframe{--wake:var(--wake-airframe)}
+  .starting .attitude{--wake:var(--wake-attitude)}
+  .starting .tools{--wake:var(--wake-chart)}
+  .starting .stores{--wake:var(--wake-stores)}
+  .starting .defense{--wake:var(--wake-defense)}
+  .starting .structure{--wake:var(--wake-structure)}
+  .starting :is(.port,.starboard)>section,.starting .tools{
+    animation:energize .38s var(--wake) both
+  }
+  .starting :is(.port,.starboard)>section:after{
+    content:'';position:absolute;inset:0;pointer-events:none;
+    background:repeating-linear-gradient(0deg,#0006 0 1px,transparent 1px 3px),
+      radial-gradient(ellipse,color-mix(in srgb,var(--g) 21%,transparent),transparent 76%);
+    box-shadow:inset 0 0 1rem var(--wash);
+    animation:phosphor .54s var(--wake) ease-out both
+  }
+  .starting :is(.port,.starboard)>section>:not(h2){
+    animation:contact .22s calc(var(--wake) + .14s) both
+  }
+  .starting :is(.gauge b,.engine text,.plate,.heading,.angles b,.flightData,.sweep b,.rack b,.emptyTag,.ammo),.starting .lamp:before{
+    animation:contact .2s calc(var(--wake) + .43s) both
+  }
+  .starting .segments,.starting .rail i,.starting .engine circle:nth-child(2){
+    animation:contact .16s calc(var(--wake) + .32s) both
+  }
+  .starting .engine:nth-child(even),.starting .rack:nth-child(even),.starting .counter .gauge:nth-child(even){
+    animation:contact .15s calc(var(--wake) + .24s) both
+  }
+}
+@keyframes blinkCursor{65%{opacity:0}}
+@keyframes energize{
+  0%{opacity:0}
+  12%{opacity:.68}
+  28%{opacity:.36}
+  68%,100%{opacity:1}
+}
+@keyframes phosphor{
+  0%,100%{opacity:0}
+  20%{opacity:1}
+  54%{opacity:.53}
+}
+@keyframes contact{
+  0%{opacity:0}
+  24%{opacity:.28}
+  46%{opacity:.32}
+  62%,100%{opacity:1}
+}
+@keyframes openMap{
+  from{opacity:1}
+  to{opacity:0}
+}

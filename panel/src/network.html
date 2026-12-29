@@ -1,0 +1,44 @@
+<details class="network" @toggle="$event.target.open && !active && sync(false)">
+  <summary>Network <span v-if="preview">Preview</span><span v-else-if="active">{{changed ? 'Unsaved' : active.lan ? 'LAN on' : 'This PC'}}</span></summary>
+  <div class="netBody" :aria-busy="pending">
+    <p v-if="preview" class="netInfo">Simulation only. No ports will open.</p>
+    <template v-if="active">
+      <div class="netScope" role="group" aria-label="Network access">
+        <button :aria-pressed="!lan" :disabled="pending" @click="lan=false">This PC only</button>
+        <button :aria-pressed="lan" :disabled="pending" @click="lan=true">This PC + LAN</button>
+      </div>
+      <label>Port
+        <input type="text" inputmode="numeric" autocomplete="off" title="1024–65535" v-model="port" :disabled="pending"
+          :aria-invalid="!!invalidPort" aria-describedby="netFeedback">
+      </label>
+      <template v-if="lan">
+        <label>PC address
+          <select v-model="address" :disabled="pending || !addresses.length">
+            <option value="" disabled>{{addresses.length ? 'Select IPv4' : 'No IPv4'}}</option>
+            <option v-if="address && !addresses.includes(address)" :value="address" disabled>Unavailable</option>
+            <option v-for="ip in addresses" :key="ip" :value="ip">{{ip}}</option>
+          </select>
+        </label>
+        <p class="netWarn">Trusted networks only. Anyone who can connect can see the map and telemetry. No password or encryption. Do not forward this port.</p>
+      </template>
+      <div v-if="draft" class="netLinks">
+        <b>{{changed ? 'After Apply' : 'Active addresses'}}</b>
+        <div>Gaming PC <code>http://{{localHost}}:{{draft.port}}/</code></div>
+        <div v-if="lan">LAN <code>http://{{draft.address}}:{{draft.port}}/</code></div>
+      </div>
+      <p v-if="draft && draft.port !== active.port && !preview">Applying opens this panel on the new port. Reconnect other devices manually.</p>
+    </template>
+    <div id="netFeedback" role="status">
+      <p v-if="pending">{{active ? 'Updating settings…' : 'Reading settings…'}}</p>
+      <p v-else-if="error" class="netWarn">{{error}}</p>
+      <p v-else-if="active && invalidPort" class="netWarn">{{invalidPort}}</p>
+      <p v-else-if="lan && !addresses.length" class="netWarn">No private IPv4 found. Connect the gaming PC to your network, then refresh.</p>
+      <p v-else-if="lan && !draft">Select the gaming PC’s address on your home network.</p>
+      <p v-else-if="saved" class="netInfo">{{preview ? 'Preview updated.' : 'Settings applied.'}}</p>
+    </div>
+    <div class="netActions">
+      <button @click="sync(false)" :disabled="pending" title="Reload current settings and addresses">Refresh</button>
+      <button v-if="active" class="netApply" @click="sync(true)" :disabled="pending || !changed || !draft">Apply</button>
+    </div>
+  </div>
+</details>

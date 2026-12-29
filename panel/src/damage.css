@@ -1,0 +1,122 @@
+/* Fit the weapons list, countermeasures and independent structural display. */
+.starboard{grid-template-rows:minmax(0,41fr) minmax(0,25fr) minmax(0,34fr)}
+.stores .rack{min-height:2.15rem;row-gap:.14rem;padding-block:.17rem;align-content:center}
+.stores .rack b{font-size:1.06rem}
+.stores .ammo{height:.28rem}
+.stores .emptyTag em{font-size:.65rem}
+.stores .lockBanner{font-size:1.15rem;padding:.25em .48em}
+@container side (height < 40rem) {
+  .stores .rack{min-height:1.83rem;font-size:.87rem;padding-block:.12rem}
+  .stores .rack b{font-size:.92rem}
+}
+@media(max-width:710px){.starboard{height:max(800px,58rem)}}
+
+.structure{--warn:#ffba43;--lost:#ff6041;--tone:var(--g)}
+.structure:not(.intact){--tone:#84968e}
+.structure.hit,.structure .hit{--tone:var(--warn)}
+.structure.critical,.structure.lost,.structure .critical,.structure .lost{--tone:var(--lost)}
+.structure .unknown{--tone:#81948b}
+.structure:is(.lost,.hit,.critical){border-color:color-mix(in srgb,var(--tone) 58%,var(--bg))}
+.structure h2:after{display:none}
+.integrity{
+  display:flex;align-items:stretch;margin-left:auto;gap:.32em;color:var(--tone);
+  font:700 clamp(10px,3.3cqw,.85rem)/1.28 'Arial Narrow',Barlow,sans-serif;
+  letter-spacing:.09em;white-space:nowrap
+}
+.integrity span{padding:0 .42em;border:1px solid currentColor}
+.structure:is(.lost,.hit,.critical) .integrity span{background:var(--tone);color:#150704;border-color:var(--tone)}
+.integrity:before,.integrity:after{
+  content:'';width:1.3em;
+  background:repeating-linear-gradient(-60deg,currentColor 0 .22em,transparent .22em .41em)
+}
+@container side (width < 21rem){.structure h2 small{display:none}}
+@container side (width < 16rem){
+  .integrity:before,.integrity:after{display:none}
+  .structure h2{font-size:1.1rem}
+}
+.damageBody{display:flex;min-height:0;flex:1;container-type:size}
+.scope{
+  position:relative;flex:0 0 55%;min-width:0;display:grid;place-items:center;
+  background:radial-gradient(ellipse,var(--wash),transparent 75%),#020604;
+  border-right:1px solid var(--line)
+}
+.scope:after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,#0002 0 1px,transparent 1px 3px)
+}
+.scope svg{position:absolute;width:96%;height:96%;overflow:visible}
+.reticle{color:var(--soft);opacity:.62;stroke-width:1.1}
+.skin,.damageOverlay{
+  fill:color-mix(in srgb,var(--g) 15%,#071009);stroke:var(--g);stroke-width:1.3;stroke-linejoin:round
+}
+.damageOverlay{pointer-events:none;stroke:var(--tone);fill:var(--tone)}
+.damageOverlay.hit{fill:color-mix(in srgb,var(--warn) 72%,#2b1401)}
+.damageOverlay.lost{fill:url(#loss);stroke-width:2.1;stroke-dasharray:4 2}
+.damageOverlay.intact.focus{fill:transparent}
+.damageOverlay.unknown{fill:#37413e;stroke-dasharray:3 3}
+.damageOverlay.focus{stroke:white;stroke-width:2.4}
+.diagnostics{
+  flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;
+  font:700 clamp(10px,3.4cqw,1rem)/1.15 'Arial Narrow',Barlow,sans-serif;letter-spacing:.055em
+}
+.totals{
+  display:flex;align-items:center;gap:.36em;color:var(--tone);padding:.36em .55em;
+  border-bottom:1px solid var(--line);background:#0005
+}
+.totals>span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--soft);font:1em var(--mono)}
+.totals strong{font:1.3em/1 var(--mono)}
+.totals small{font-size:.9em}
+.clearReport,.findings{flex:1;min-height:0;overflow:auto;scrollbar-width:thin}
+.clearReport{display:grid;align-content:space-evenly;gap:.18em;padding:.24em .6em;color:var(--soft)}
+.clearReport span{display:flex;align-items:center;justify-content:space-between}
+.clearReport b{font:1.15em/1 var(--mono);color:var(--num)}
+.finding{
+  display:grid;grid-template-columns:1fr auto;align-items:center;gap:.32em .15em;padding:.55em;
+  color:var(--tone);border-bottom:1px solid #ffffff12
+}
+.finding:focus-visible,.finding:hover{outline:1px solid var(--tone);outline-offset:-1px;background:#fff1}
+.finding>span{overflow-wrap:anywhere}
+.finding b{
+  min-width:5.4ch;text-align:center;border:1px solid var(--tone);
+  font:1em/1.35 var(--mono);letter-spacing:.04em
+}
+.finding.critical b{background:var(--tone);color:#150704}
+.finding.lost b{background:repeating-linear-gradient(-60deg,#ff604133 0 .24em,transparent .24em .48em)}
+@container (height < 11rem){
+  .finding{padding:.32em .45em;row-gap:.2em}
+  .totals{padding:.26em .45em}
+}
+@media(prefers-reduced-motion:no-preference){
+  .finding:not(.unknown){animation:registerHit .42s ease-out}
+  .damageOverlay:is(.hit,.critical,.lost) path{animation:registerZone .42s ease-out}
+  main:not(.ejecting) .structure:is(.critical,.lost) .integrity:before,
+  main:not(.ejecting) .structure:is(.critical,.lost) .integrity:after{animation:damageLamp .5s steps(1) infinite}
+}
+@keyframes damageLamp{50%{opacity:.2}}
+@keyframes registerHit{from{background:color-mix(in srgb,var(--tone) 26%,transparent)}}
+@keyframes registerZone{from{stroke-width:3.5;stroke:#ffe8bf}}
+/* In short viewports keep the ECM lamp in the title strip, leaving a real scale below. */
+@container side (height < 35rem){
+  .starboard h2{height:min(2rem,7cqh);font-size:min(1.18rem,4.2cqh)}
+  .starboard h2 i{min-width:min(2.4rem,8cqh);font-size:min(1.1rem,4cqh)}
+  .starboard h2 small{display:none}
+  .defense .lamp{font-size:clamp(9px,3.1cqw,1rem);height:100%;max-height:1.8em;letter-spacing:.045em}
+  .defense .counter .gauge{min-width:0;font-size:clamp(10px,min(3.4cqw,17cqh),1rem)}
+  .defense .counter .gauge b small{font-size:.65em}
+  .stores .rack{
+    font-size:clamp(10px,min(3.9cqw,3.25cqh),1rem);min-height:0;
+    row-gap:.13em;padding-block:.12em;flex:1 0 auto
+  }
+  .stores .rack b{font-size:1em}
+  .stores .rack small{font-size:.85em}
+  .stores .rack>svg{height:1em}
+  .stores .ammo{height:.24em}
+  .stores .emptyTag em{font-size:.67em}
+  .stores .lockBanner{font-size:min(1rem,3.3cqh);padding:.12em .38em}
+  .integrity{font-size:clamp(9px,2.6cqh,.83rem)}
+}
+@container (height < 9rem){
+  .diagnostics{font-size:clamp(10px,9cqh,1rem)}
+  .finding{padding:.26em .38em}
+  .totals{padding:.19em .38em}
+}

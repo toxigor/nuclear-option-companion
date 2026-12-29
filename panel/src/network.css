@@ -1,0 +1,26 @@
+#palette:has(.network[open]){max-height:calc(100dvh - 5em)}
+#palette:has(.network) h2{height:auto;font-size:1.4em}
+#palette:has(.network) h2 button{font-size:1em}
+#palette:has(.network) :is(.scale,.custom) button{font-size:.88em;padding:.46em .72em}
+#palette .network{font-size:1em;border-block:1px solid var(--line);color:var(--text)}
+.network summary{font:700 .92em/1.2 'Arial Narrow',Barlow,sans-serif;letter-spacing:.08em;padding:.84em 0}
+.network summary span{float:right;color:var(--g);font:.9em var(--mono)}
+.netBody{display:grid;grid-template-columns:minmax(0,1fr);gap:.7em;padding-bottom:.8em}
+.netScope,.netActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4em}
+.netBody button{min-height:2.55em;font-size:.84em;padding:.4em .12em;letter-spacing:.04em}
+.netBody :disabled{cursor:default;opacity:.55}
+.netBody input,.netBody select{
+  font:1.1em var(--mono);background:var(--bg);color:var(--num);border:1px solid var(--line);
+  padding:.4em;width:11em;min-width:0;max-width:64%;letter-spacing:0;text-align:left
+}
+.netBody input[aria-invalid=true]{border-color:#ffb745}
+.netBody p{font:.9em/1.35 'Arial Narrow',Barlow,sans-serif;color:var(--soft);text-transform:none;margin:0}
+.netBody .netWarn{color:#ffc362;background:#ffb7450d;border-left:2px solid #ffb745;padding:.4em .65em}
+.netBody .netInfo{color:var(--g)}
+.netLinks{display:grid;gap:.4em;padding:.6em;background:var(--wash);font-size:.83em}
+.netLinks b{letter-spacing:.1em;font-size:.92em;color:var(--g)}
+.netLinks div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.25em;color:var(--soft)}
+.netLinks code{font:1em var(--mono);text-transform:none;color:var(--num);user-select:all;overflow-wrap:anywhere}
+#netFeedback:empty{display:none}
+.netApply:enabled{background:var(--g);border-color:var(--g);color:var(--bg)}
+.netApply:enabled:hover{background:var(--num)}

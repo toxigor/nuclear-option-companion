@@ -1,0 +1,13 @@
+<span class="bootDisplay" :class="{ready,linkLost:lost}">
+  <span class="bootCore">
+    <span class="bootId">{{code || 'COMPANION'}}</span>
+    <span class="bootTitle">{{lost ? 'Link lost' : ready ? 'Online' : lines ? 'Startup' : 'Standby'}}</span>
+    <span class="bootHint" v-if="!lines">{{lost ? 'No telemetry' : idle ? 'Awaiting aircraft' : 'Awaiting engine start'}}</span>
+    <span v-else class="bootLog" aria-hidden="true">
+      <span v-for="[ms,label] in lines" :key="ms">
+        <span>+{{(ms/1000).toFixed(2)}}</span>
+        <span>{{label}}</span>
+      </span>
+    </span>
+  </span>
+</span>

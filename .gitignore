@@ -1,0 +1,12 @@
+.local/
+node_modules/
+dist/
+bin/
+obj/
+*.user
+*.dll
+*.pdb
+*.log
+*.zip
+.vs/
+.idea/

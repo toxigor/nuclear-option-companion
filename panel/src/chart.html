@@ -1,0 +1,24 @@
+<section class="chart">
+  <div class="tools">
+    <strong><span>{{chart?.name || 'Tactical map'}}</span></strong>
+    <button title="Fit whole map" :aria-pressed="mode==='fit'" @click="overview">Fit</button>
+    <button title="Center on aircraft" :aria-pressed="following" @click="follow">Follow</button>
+    <button title="Switch orientation" :aria-pressed="track" @click="toggleTrack">{{track?'HDG ↑':'N ↑'}}</button>
+    <button popovertarget="layers">Layers</button>
+    <button aria-label="Zoom out" @click="zoom(zoomStep)">−</button>
+    <button aria-label="Zoom in" @click="zoom(1/zoomStep)">+</button>
+  </div>
+  <div popover="auto" id="layers">
+    <h2>Map layers <button popovertarget="layers" popovertargetaction="hide" aria-label="Close layers">×</button></h2>
+    <button v-for="name in ['Full','Combat','Air']" :key="'preset'+name" @click="preset(name)">{{name}} mode</button>
+    <button v-for="(shown,name) in layers" :key="name" :aria-pressed="shown" @click="toggleLayer(name)">{{name}}</button>
+  </div>
+  <div class="viewport" :class="{bright}">
+    <canvas ref="canvas" aria-label="Tactical map. Drag to pan, scroll to zoom."
+      @wheel.prevent="zoom($event.deltaY > 0 ? 1.2 : 1/1.2)" @pointerdown="start" @pointermove="move" @pointerup="end" @pointercancel="cancel"></canvas>
+    <div v-if="!chart" class="notice">{{!flight ? message : status || 'Map unavailable'}}</div>
+    <div v-else-if="status" class="pending">{{status}}</div>
+    <span v-if="summary" class="summary">{{summary}}</span>
+    <slot></slot>
+  </div>
+</section>

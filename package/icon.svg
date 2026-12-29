@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <radialGradient id="dial"><stop stop-color="#133b2b"/><stop offset="1" stop-color="#050f0d"/></radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M0 32V0H32" stroke="#55f49d" opacity=".11" fill="none"/></pattern>
+  </defs>
+  <rect width="256" height="256" fill="url(#dial)"/>
+  <rect width="256" height="256" fill="url(#grid)"/>
+  <g fill="none" stroke="#388359" stroke-width="3">
+    <circle cx="128" cy="128" r="103" stroke-dasharray="133.8 28" transform="rotate(8 128 128)"/>
+    <path d="M37 76l10 6m172-6-10 6M37 180l10-6m172 6-10-6M76 37l6 10m98-10-6 10M76 219l6-10m98 10-6-10"/>
+  </g>
+  <path fill="#d0ffdc" d="M119 18h18l-9 14zM126 221h4v15h-4zM18 126h16v4H18zm204 0h16v4h-16z"/>
+  <g transform="translate(30.5 53) scale(1.625)" fill="#51ff79"><path d="M60 8 86 72 60 59 34 72ZM0 29H43L38 41H12ZM17 46H36L31 58H29ZM120 29H77L82 41H108ZM103 46H84L89 58H91ZM60 66 72 72 60 86 48 72Z"/></g>
+</svg>
